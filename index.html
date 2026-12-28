@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffe600">
   <meta name="description" content="Demonstração educacional de uma página de ofertas.">
-  <title>Ofertas Online — demonstração</title>
+  <title>Mercado Livre — demonstração independente</title>
   <style>
     :root {
       color-scheme: light;
@@ -42,7 +42,8 @@
       gap: 24px;
     }
     .logo { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; font-size: 19px; font-weight: 700; }
-    .logo-mark { display: grid; width: 42px; height: 28px; place-items: center; border: 2px solid #222; border-radius: 50%; font-size: 19px; line-height: 1; }
+    .logo-mark { display: grid; width: 30px; height: 30px; place-items: center; font-size: 23px; line-height: 1; }
+    .demo-label { margin-left: -3px; padding: 3px 5px; border-radius: 4px; background: #222; color: white; font-size: 9px; letter-spacing: .04em; }
     .search { display: flex; flex: 1; max-width: 590px; box-shadow: 0 1px 2px #00000016; }
     .search input { width: 100%; min-width: 0; padding: 12px 14px; border: 0; outline: 0; }
     .search input:focus { box-shadow: inset 0 0 0 2px var(--blue); }
@@ -137,12 +138,12 @@
   </style>
 </head>
 <body>
-  <div class="demo-notice">Demonstração educacional independente — não é uma loja oficial e não realiza compras.</div>
+  <div class="demo-notice">Demonstração educacional independente com referência ao Mercado Livre — não é site oficial, não é afiliada e não realiza compras.</div>
   <header class="header">
     <div class="header-inner">
-      <a class="logo" href="#" aria-label="Ofertas Online, início">
-        <span class="logo-mark" aria-hidden="true">↔</span>
-        <span>Ofertas Online</span>
+      <a class="logo" href="#" aria-label="Mercado Livre, demonstração">
+        <span class="logo-mark" aria-hidden="true">🛒</span>
+        <span>Mercado Livre</span><span class="demo-label">DEMO</span>
       </a>
       <form class="search" id="searchForm" role="search">
         <input id="searchInput" type="search" placeholder="Buscar produtos e categorias..." aria-label="Buscar produtos e categorias">
