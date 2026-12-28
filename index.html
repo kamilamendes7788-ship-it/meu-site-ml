@@ -68,7 +68,7 @@
     .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .section h2 { margin: 0; font-size: 21px; }
     .section-subtitle { color: var(--muted); font-size: 13px; }
-    .categories { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .categories { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .category {
       min-height: 105px;
       padding: 16px 8px;
@@ -149,24 +149,22 @@
         <input id="searchInput" type="search" placeholder="Buscar produtos e categorias..." aria-label="Buscar produtos e categorias">
         <button type="submit" aria-label="Buscar">⌕</button>
       </form>
-      <div class="cart"><span>Até 20 resultados por busca</span></div>
+      <div class="cart"><span>Até 20 anúncios por categoria</span></div>
     </div>
   </header>
   <nav class="nav" aria-label="Categorias principais">
     <ul>
-      <li><button type="button" data-filter="celular" aria-pressed="true">Celulares</button></li>
-      <li><button type="button" data-filter="computador">Computadores</button></li>
-      <li><button type="button" data-filter="casa">Casa</button></li>
-      <li><button type="button" data-filter="moda">Moda</button></li>
-      <li><button type="button" data-filter="esporte">Esportes</button></li>
-      <li><button type="button" data-filter="videogame">Games</button></li>
+      <li><button type="button" data-filter="eletrônicos" aria-pressed="true">Eletrônicos</button></li>
+      <li><button type="button" data-filter="apartamentos">Apartamentos</button></li>
+      <li><button type="button" data-filter="roupas">Roupas</button></li>
+      <li><button type="button" data-filter="acessórios">Acessórios</button></li>
     </ul>
   </nav>
   <main>
     <section class="hero" id="hero" aria-label="Destaque">
       <div class="hero-copy">
-        <h1 id="heroTitle">Celulares e eletrônicos</h1>
-        <p id="heroText">Até 20 anúncios por busca, carregados da API pública do Mercado Livre.</p>
+        <h1 id="heroTitle">Eletrônicos, apartamentos, roupas e acessórios</h1>
+        <p id="heroText">Até 20 anúncios por categoria, carregados da API pública do Mercado Livre.</p>
         <a class="hero-link" href="#ofertas">Explorar ofertas</a>
       </div>
       <div class="hero-dots" aria-label="Escolher destaque">
@@ -178,12 +176,10 @@
     <section class="section" aria-labelledby="categoriesTitle">
       <div class="section-heading"><h2 id="categoriesTitle">Explore categorias</h2></div>
       <div class="categories">
-        <button class="category" type="button" data-filter="celular" aria-pressed="true"><span class="category-icon">📱</span><span class="category-name">Celulares</span></button>
-        <button class="category" type="button" data-filter="computador" aria-pressed="false"><span class="category-icon">💻</span><span class="category-name">Computadores</span></button>
-        <button class="category" type="button" data-filter="casa" aria-pressed="false"><span class="category-icon">🏠</span><span class="category-name">Casa</span></button>
-        <button class="category" type="button" data-filter="moda" aria-pressed="false"><span class="category-icon">👕</span><span class="category-name">Moda</span></button>
-        <button class="category" type="button" data-filter="esporte" aria-pressed="false"><span class="category-icon">⚽</span><span class="category-name">Esportes</span></button>
-        <button class="category" type="button" data-filter="videogame" aria-pressed="false"><span class="category-icon">🎮</span><span class="category-name">Games</span></button>
+        <button class="category" type="button" data-filter="eletrônicos" aria-pressed="true"><span class="category-icon">📱</span><span class="category-name">Eletrônicos</span></button>
+        <button class="category" type="button" data-filter="apartamentos" aria-pressed="false"><span class="category-icon">🏢</span><span class="category-name">Apartamentos</span></button>
+        <button class="category" type="button" data-filter="roupas" aria-pressed="false"><span class="category-icon">👕</span><span class="category-name">Roupas</span></button>
+        <button class="category" type="button" data-filter="acessórios" aria-pressed="false"><span class="category-icon">👜</span><span class="category-name">Acessórios</span></button>
       </div>
     </section>
     <section class="section" id="ofertas" aria-labelledby="offersTitle">
@@ -212,7 +208,7 @@
     const grid = document.getElementById("productGrid");
     const searchInput = document.getElementById("searchInput");
     const resultCount = document.getElementById("resultCount");
-    let activeQuery = "celular";
+    let activeQuery = "eletrônicos";
     let requestId = 0;
 
     function safeProductImage(value) {
@@ -306,7 +302,7 @@
     }
 
     async function loadProducts(query = activeQuery) {
-      activeQuery = query.trim().slice(0, 100) || "celular";
+      activeQuery = query.trim().slice(0, 100) || "eletrônicos";
       const thisRequest = ++requestId;
       grid.replaceChildren();
       resultCount.textContent = "Carregando…";
@@ -357,7 +353,7 @@
     });
     document.getElementById("searchForm").addEventListener("submit", (event) => {
       event.preventDefault();
-      const query = searchInput.value.trim() || "celular";
+      const query = searchInput.value.trim() || "eletrônicos";
       document.querySelectorAll("[data-filter]").forEach((button) => {
         button.setAttribute("aria-pressed", String(button.dataset.filter === query));
       });
@@ -366,8 +362,8 @@
     });
 
     const banners = [
-      { title: "Celulares e eletrônicos", text: "Até 20 anúncios por busca, carregados da API pública do Mercado Livre.", background: "linear-gradient(115deg, #3483fa, #154fa8)" },
-      { title: "Encontre seu próximo produto", text: "Pesquise anúncios atuais e abra a página original no Mercado Livre.", background: "linear-gradient(115deg, #7138c8, #3e2484)" },
+      { title: "Eletrônicos e apartamentos", text: "Até 20 anúncios por categoria, carregados da API pública do Mercado Livre.", background: "linear-gradient(115deg, #3483fa, #154fa8)" },
+      { title: "Roupas e acessórios", text: "Pesquise anúncios atuais e abra a página original no Mercado Livre.", background: "linear-gradient(115deg, #7138c8, #3e2484)" },
       { title: "Uma vitrine demonstrativa", text: "Os resultados e preços são fornecidos pelo Mercado Livre e podem mudar.", background: "linear-gradient(115deg, #15946c, #086147)" }
     ];
     let activeBanner = 0;
