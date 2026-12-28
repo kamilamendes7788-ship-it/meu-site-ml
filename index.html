@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe600">
+  <meta name="description" content="Demonstração educacional de uma página de ofertas.">
+  <title>Ofertas Online — demonstração</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --yellow: #ffe600;
+      --blue: #3483fa;
+      --green: #168a45;
+      --ink: #292929;
+      --muted: #737373;
+      --page: #ededed;
+      --line: #e5e5e5;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .demo-notice {
+      padding: 9px 16px;
+      background: #fff7cc;
+      color: #594d00;
+      text-align: center;
+      font-size: 13px;
+    }
+    .header { position: sticky; top: 0; z-index: 5; background: var(--yellow); box-shadow: 0 1px 4px #00000014; }
+    .header-inner {
+      max-width: 1200px;
+      min-height: 72px;
+      margin: auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .logo { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; font-size: 19px; font-weight: 700; }
+    .logo-mark { display: grid; width: 42px; height: 28px; place-items: center; border: 2px solid #222; border-radius: 50%; font-size: 19px; line-height: 1; }
+    .search { display: flex; flex: 1; max-width: 590px; box-shadow: 0 1px 2px #00000016; }
+    .search input { width: 100%; min-width: 0; padding: 12px 14px; border: 0; outline: 0; }
+    .search input:focus { box-shadow: inset 0 0 0 2px var(--blue); }
+    .search button { width: 48px; border: 0; border-left: 1px solid var(--line); background: white; font-size: 18px; }
+    .cart { margin-left: auto; display: flex; align-items: center; gap: 7px; font-size: 14px; white-space: nowrap; }
+    .cart-count { display: grid; min-width: 22px; height: 22px; padding: 0 5px; place-items: center; border-radius: 12px; background: var(--blue); color: white; font-size: 12px; }
+    .nav { background: #fff; border-bottom: 1px solid var(--line); }
+    .nav ul { display: flex; max-width: 1200px; margin: auto; padding: 0 12px; overflow-x: auto; list-style: none; }
+    .nav button { padding: 13px 12px; border: 0; background: none; color: #4a4a4a; white-space: nowrap; font-size: 13px; }
+    .nav button:hover, .nav button[aria-pressed="true"] { color: var(--blue); }
+    main { max-width: 1200px; margin: auto; padding: 0 20px 36px; }
+    .hero { position: relative; min-height: 250px; margin: 22px 0 30px; padding: 40px; display: flex; align-items: center; overflow: hidden; border-radius: 12px; color: white; background: linear-gradient(115deg, #3483fa, #154fa8); transition: background .3s ease; }
+    .hero::after { position: absolute; right: 7%; width: 190px; height: 190px; border: 26px solid #ffffff20; border-radius: 50%; content: ""; }
+    .hero-copy { position: relative; z-index: 1; max-width: 590px; }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(29px, 5vw, 42px); }
+    .hero p { margin: 0 0 22px; font-size: 17px; line-height: 1.5; }
+    .hero-link { display: inline-block; padding: 11px 20px; border-radius: 22px; background: white; color: #1756ac; font-weight: 700; }
+    .hero-dots { position: absolute; z-index: 2; right: 24px; bottom: 20px; display: flex; gap: 8px; }
+    .hero-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: #ffffff80; }
+    .hero-dots button[aria-current="true"] { background: white; }
+    .section { margin: 30px 0; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .section h2 { margin: 0; font-size: 21px; }
+    .section-subtitle { color: var(--muted); font-size: 13px; }
+    .categories { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .category {
+      min-height: 105px;
+      padding: 16px 8px;
+      border: 2px solid transparent;
+      border-radius: 9px;
+      background: white;
+      text-align: center;
+      transition: border-color .15s, transform .15s;
+    }
+    .category:hover { transform: translateY(-2px); }
+    .category[aria-pressed="true"] { border-color: var(--blue); }
+    .category-icon { display: block; margin-bottom: 8px; font-size: 30px; }
+    .category-name { font-size: 13px; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .product {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 9px;
+      background: white;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .product:hover { transform: translateY(-2px); box-shadow: 0 5px 16px #00000018; }
+    .product-art { position: relative; display: grid; min-height: 155px; place-items: center; overflow: hidden; background: #fafafa; font-size: 64px; }
+    .product-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .product-info { display: flex; flex: 1; flex-direction: column; padding: 14px; }
+    .product-name { min-height: 36px; margin: 0 0 9px; color: #444; font-size: 14px; line-height: 1.3; }
+    .old-price { color: #888; font-size: 12px; text-decoration: line-through; }
+    .price-line { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+    .price { font-size: 22px; font-weight: 700; }
+    .discount { color: var(--green); font-size: 12px; font-weight: 700; }
+    .installments { margin-top: 4px; color: #555; font-size: 12px; }
+    .shipping { margin-top: 8px; color: var(--green); font-size: 12px; font-weight: 700; }
+    .add-button { margin-top: auto; padding: 10px 0 0; border: 0; background: none; color: var(--blue); text-align: left; font-size: 13px; font-weight: 700; }
+    .empty-state { grid-column: 1 / -1; padding: 26px; border-radius: 8px; background: white; color: var(--muted); text-align: center; }
+    .footer { margin-top: 42px; padding: 32px 20px 18px; background: white; border-top: 1px solid var(--line); }
+    .footer-inner { display: grid; max-width: 1160px; margin: auto; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .footer h3 { margin: 0 0 12px; font-size: 14px; }
+    .footer p, .footer a { display: block; margin: 0 0 9px; color: #686868; font-size: 13px; line-height: 1.5; }
+    .footer a:hover { color: var(--blue); }
+    .disclaimer { max-width: 1160px; margin: 24px auto 0 !important; padding-top: 14px; border-top: 1px solid var(--line); color: #777 !important; text-align: center; }
+    @media (max-width: 800px) {
+      .categories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .header-inner { flex-wrap: wrap; gap: 12px; }
+      .search { order: 3; flex-basis: 100%; max-width: none; }
+      .hero { min-height: 225px; padding: 30px 24px; }
+      .hero::after { right: -80px; }
+    }
+    @media (max-width: 520px) {
+      main { padding-right: 12px; padding-left: 12px; }
+      .header-inner { padding-right: 12px; padding-left: 12px; }
+      .logo { font-size: 16px; }
+      .cart-label { display: none; }
+      .hero { min-height: 220px; margin-top: 14px; }
+      .hero p { max-width: 270px; font-size: 15px; }
+      .categories { gap: 8px; }
+      .category { min-height: 94px; padding: 12px 5px; }
+      .category-name { font-size: 12px; }
+      .product-grid { gap: 9px; }
+      .product-art { min-height: 125px; font-size: 52px; }
+      .product-info { padding: 11px; }
+      .price { font-size: 19px; }
+      .footer-inner { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-notice">Demonstração educacional independente — não é uma loja oficial e não realiza compras.</div>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="#" aria-label="Ofertas Online, início">
+        <span class="logo-mark" aria-hidden="true">↔</span>
+        <span>Ofertas Online</span>
+      </a>
+      <form class="search" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="Buscar produtos e categorias..." aria-label="Buscar produtos e categorias">
+        <button type="submit" aria-label="Buscar">⌕</button>
+      </form>
+      <div class="cart" aria-live="polite"><span aria-hidden="true">🛒</span><span class="cart-label">Sacola de demonstração</span><span class="cart-count" id="cartCount">0</span></div>
+    </div>
+  </header>
+  <nav class="nav" aria-label="Categorias principais">
+    <ul>
+      <li><button type="button" data-filter="Todas" aria-pressed="true">Ofertas</button></li>
+      <li><button type="button" data-filter="Celulares">Celulares</button></li>
+      <li><button type="button" data-filter="Computadores">Computadores</button></li>
+      <li><button type="button" data-filter="Casa">Casa</button></li>
+      <li><button type="button" data-filter="Moda">Moda</button></li>
+      <li><button type="button" data-filter="Esportes">Esportes</button></li>
+      <li><button type="button" data-filter="Games">Games</button></li>
+    </ul>
+  </nav>
+  <main>
+    <section class="hero" id="hero" aria-label="Destaque">
+      <div class="hero-copy">
+        <h1 id="heroTitle">Ofertas para aproveitar</h1>
+        <p id="heroText">Explore produtos demonstrativos e veja como uma vitrine online pode funcionar.</p>
+        <a class="hero-link" href="#ofertas">Explorar ofertas</a>
+      </div>
+      <div class="hero-dots" aria-label="Escolher destaque">
+        <button type="button" aria-label="Destaque 1" aria-current="true"></button>
+        <button type="button" aria-label="Destaque 2" aria-current="false"></button>
+        <button type="button" aria-label="Destaque 3" aria-current="false"></button>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="categoriesTitle">
+      <div class="section-heading"><h2 id="categoriesTitle">Explore categorias</h2></div>
+      <div class="categories">
+        <button class="category" type="button" data-filter="Celulares" aria-pressed="false"><span class="category-icon">📱</span><span class="category-name">Celulares</span></button>
+        <button class="category" type="button" data-filter="Computadores" aria-pressed="false"><span class="category-icon">💻</span><span class="category-name">Computadores</span></button>
+        <button class="category" type="button" data-filter="Casa" aria-pressed="false"><span class="category-icon">🏠</span><span class="category-name">Casa</span></button>
+        <button class="category" type="button" data-filter="Moda" aria-pressed="false"><span class="category-icon">👕</span><span class="category-name">Moda</span></button>
+        <button class="category" type="button" data-filter="Esportes" aria-pressed="false"><span class="category-icon">⚽</span><span class="category-name">Esportes</span></button>
+        <button class="category" type="button" data-filter="Games" aria-pressed="false"><span class="category-icon">🎮</span><span class="category-name">Games</span></button>
+      </div>
+    </section>
+    <section class="section" id="ofertas" aria-labelledby="offersTitle">
+      <div class="section-heading">
+        <h2 id="offersTitle">🔥 Ofertas do dia</h2>
+        <span class="section-subtitle" id="resultCount"></span>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+    <section class="section" aria-labelledby="bestTitle">
+      <div class="section-heading"><h2 id="bestTitle">Vitrine demonstrativa</h2></div>
+      <p class="section-subtitle">Os produtos e preços abaixo são exemplos ilustrativos.</p>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><h3>Sobre esta página</h3><p>Projeto demonstrativo para estudo de HTML, CSS e JavaScript.</p></div>
+      <div><h3>Navegação</h3><a href="#ofertas">Ofertas</a><a href="#categoriesTitle">Categorias</a></div>
+      <div><h3>Informações</h3><p>Não há venda, pagamento ou envio de produtos por este site.</p></div>
+      <div><h3>Privacidade</h3><p>A busca e a sacola funcionam apenas nesta página e não enviam dados.</p></div>
+    </div>
+    <p class="disclaimer">Esta é uma demonstração independente, não afiliada, patrocinada ou autorizada pelo Mercado Livre. Marcas citadas pertencem aos seus respectivos titulares.</p>
+  </footer>
+  <script>
+    const products = [
+      { name: "Smartphone — modelo demonstrativo", category: "Celulares", price: 1299.90, oldPrice: 1599.90, emoji: "📱", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80" },
+      { name: "Notebook para estudo e trabalho", category: "Computadores", price: 2899.90, oldPrice: 3299.90, emoji: "💻", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80" },
+      { name: "Fone de ouvido sem fio", category: "Celulares", price: 189.90, oldPrice: 249.90, emoji: "🎧", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" },
+      { name: "Luminária de mesa", category: "Casa", price: 89.90, oldPrice: 119.90, emoji: "💡", image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80" },
+      { name: "Tênis esportivo", category: "Esportes", price: 249.90, oldPrice: 319.90, emoji: "👟", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" },
+      { name: "Mochila para uso diário", category: "Moda", price: 139.90, oldPrice: 179.90, emoji: "🎒", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80" },
+      { name: "Controle para videogame", category: "Games", price: 299.90, oldPrice: 359.90, emoji: "🎮", image: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=600&q=80" },
+      { name: "Cafeteira compacta", category: "Casa", price: 219.90, oldPrice: 269.90, emoji: "☕", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" }
+    ];
+    const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    const grid = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+    const resultCount = document.getElementById("resultCount");
+    let activeCategory = "Todas";
+    let cartCount = 0;
+
+    function renderProducts() {
+      const query = searchInput.value.trim().toLocaleLowerCase("pt-BR");
+      const visible = products.filter((product) => {
+        const categoryMatches = activeCategory === "Todas" || product.category === activeCategory;
+        const queryMatches = `${product.name} ${product.category}`.toLocaleLowerCase("pt-BR").includes(query);
+        return categoryMatches && queryMatches;
+      });
+      resultCount.textContent = `${visible.length} ${visible.length === 1 ? "produto" : "produtos"}`;
+      if (!visible.length) {
+        grid.innerHTML = '<p class="empty-state">Nenhum produto encontrado. Tente outra busca ou categoria.</p>';
+        return;
+      }
+      grid.innerHTML = visible.map((product) => {
+        const discount = Math.round((1 - product.price / product.oldPrice) * 100);
+        return `<article class="product">
+          <div class="product-art"><span aria-hidden="true">${product.emoji}</span><img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async"></div>
+          <div class="product-info">
+            <p class="product-name">${product.name}</p>
+            <span class="old-price">${currency.format(product.oldPrice)}</span>
+            <div class="price-line"><span class="price">${currency.format(product.price)}</span><span class="discount">${discount}% OFF</span></div>
+            <span class="installments">Exemplo de preço à vista</span>
+            <span class="shipping">✓ Frete grátis demonstrativo</span>
+            <button class="add-button" type="button" aria-label="Adicionar ${product.name} à sacola de demonstração">Adicionar à sacola →</button>
+          </div>
+        </article>`;
+      }).join("");
+      grid.querySelectorAll(".product-art img").forEach((image) => {
+        image.addEventListener("error", () => {
+          image.hidden = true;
+        }, { once: true });
+      });
+      grid.querySelectorAll(".add-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          cartCount += 1;
+          document.getElementById("cartCount").textContent = String(cartCount);
+        });
+      });
+    }
+
+    function setCategory(category) {
+      activeCategory = category;
+      document.querySelectorAll("[data-filter]").forEach((button) => {
+        const selected = button.dataset.filter === category;
+        button.setAttribute("aria-pressed", String(selected));
+      });
+      renderProducts();
+      document.getElementById("ofertas").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((button) => {
+      button.addEventListener("click", () => setCategory(button.dataset.filter));
+    });
+    document.getElementById("searchForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      renderProducts();
+      document.getElementById("ofertas").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    searchInput.addEventListener("input", renderProducts);
+
+    const banners = [
+      { title: "Ofertas para aproveitar", text: "Explore produtos demonstrativos e veja como uma vitrine online pode funcionar.", background: "linear-gradient(115deg, #3483fa, #154fa8)" },
+      { title: "Novidades na vitrine", text: "Encontre exemplos de produtos em diferentes categorias.", background: "linear-gradient(115deg, #7138c8, #3e2484)" },
+      { title: "Uma página, muitas ideias", text: "Layout responsivo feito com HTML, CSS e JavaScript.", background: "linear-gradient(115deg, #15946c, #086147)" }
+    ];
+    let activeBanner = 0;
+    function showBanner(index) {
+      activeBanner = index;
+      const banner = banners[index];
+      document.getElementById("heroTitle").textContent = banner.title;
+      document.getElementById("heroText").textContent = banner.text;
+      document.getElementById("hero").style.background = banner.background;
+      document.querySelectorAll(".hero-dots button").forEach((button, dotIndex) => {
+        button.setAttribute("aria-current", String(dotIndex === index));
+      });
+    }
+    document.querySelectorAll(".hero-dots button").forEach((button, index) => {
+      button.addEventListener("click", () => showBanner(index));
+    });
+    window.setInterval(() => showBanner((activeBanner + 1) % banners.length), 6000);
+    renderProducts();
+  </script>
+</body>
+</html>
